@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>𝑴🎀𝑵</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- AOS Animation CSS -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Tajawal', sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+  background: linear-gradient(120deg,#000000,#1a001f,#000000);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+.container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+/* صف البطاقتين جنب بعض */
+.row {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* البطاقات مع الصور */
+.profile-card {
+  width: 45%;
+  min-width: 280px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid #fff;
+  border-radius: 20px;
+  padding: 15px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 15px rgba(186,85,211,0.4);
+  transition: 0.3s ease;
+  text-align: center;
+  position: relative;
+}
+
+.profile-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 2px solid #fff;
+  margin-bottom: 12px;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 25px rgba(186,85,211,0.6);
+}
+
+.profile-card h2 {
+  margin: 0;
+  font-size: 1.6em;
+  color: #fff;
+}
+
+/* تعريف أسفل البطاقة */
+.about-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid #fff;
+  border-radius: 16px;
+  padding: 15px;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.95em;
+  color: #fff;
+}
+
+.profile-more {
+  display: none;
+}
+
+/* رسالة تعريفية أسفل التعريف */
+.message-box {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid #fff;
+  border-radius: 15px;
+  padding: 12px;
+  margin-top: 10px;
+  text-align: center;
+  color: #fff;
+  font-size: 0.9em;
+}
+
+/* زر عرض المزيد داخل الرسالة */
+.show-more-btn {
+  margin-top: 8px;
+  display: inline-block;
+  background-color: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: 0.3s;
+}
+
+.show-more-btn:hover {
+  background-color: #fff;
+  color: purple;
+}
+
+/* زر الانستقرام */
+.social-card {
+  background: rgba(128,0,128,0.6);
+  border: 2px solid #fff;
+  border-radius: 15px;
+  margin-top: 10px;
+  padding: 10px;
+  text-align: center;
+}
+
+.social-card a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1em;
+}
+
+.social-card a:hover {
+  color: #d7a3ff;
+}
+
+/* بصمة */
+.fingerprint {
+  width: 55px;
+  height: 55px;
+  background: radial-gradient(circle at center, #b300ff 20%, #590073 70%, transparent 100%);
+  border-radius: 50%;
+  opacity: 0.8;
+  position: absolute;
+  right: 10px;
+  bottom: 72px;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 0 10px #b300ff;
+}
+
+/* عند اللمس - نار */
+.fingerprint.active {
+  box-shadow: 0 0 25px 10px #cc00ff, 0 0 50px 20px #ff00ff;
+  transform: scale(1.15);
+  animation: firePulse 0.3s infinite alternate;
+}
+
+@keyframes firePulse {
+  from { filter: brightness(1); }
+  to   { filter: brightness(1.8); }
+}
+
+/* زر القلب الكبير */
+.love-btn-container {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.love-button {
+  font-size: 50px;
+  background: none;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: #ffccd5;
+  text-shadow: 0 0 15px purple;
+  transition: 0.2s;
+}
+
+.love-button:active {
+  transform: scale(0.9);
+  color: purple;
+}
+
+/* القلوب المتطايرة */
+.heart {
+  position: fixed;
+  font-size: 20px;
+  color: #cc00ff;
+  animation: floatUp 2s ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(0) scale(1); opacity: 1;}
+  100% {transform: translateY(-250px) scale(1.5); opacity: 0;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="row" data-aos="fade-up">
+
+    <!-- بطاقة محمد -->
+    <div class="profile-card">
+      <img src="محمد.jpg" alt="محمد">
+      <h2>محمد</h2>
+
+      <!-- بصمة بنت -->
+      <div class="fingerprint" ontouchstart="activateFinger(this)" ontouchend="deactivateFinger(this)" onmousedown="activateFinger(this)" onmouseup="deactivateFinger(this)"></div>
+
+      <div class="about-box">رياضي يحب يتابع افلام تبي تعرف اكثر..⬇️<p class="profile-more">احب العب رياضة واغلب وقتي كرة قدم او كلاستنكس</p>
+        <button class="show-more-btn" onclick="toggleMore(this)">عرض المزيد</button>
+      </div>
+
+      <div class="message-box">همم.. بعرف عن نفسي <p class="profile-more">𝑴𝑶𝑯𝑨𝑴𝑴𝑬𝑫 𝑰𝑺 18 𝒀𝑬𝑨𝑹𝑺 𝑶𝑳𝑫 𝑩𝑶𝑹𝑵 𝑰𝑵 2007, 𝑯𝑰𝑮𝑯 𝑺𝑪𝑯𝑶𝑶𝑳 𝑮𝑹𝑨𝑫𝑼𝑨𝑻𝑬, 𝑯𝑬𝑰𝑮𝑯𝑻 173 𝑪𝑴, 𝑾𝑬𝑰𝑮𝑯𝑻 55 𝑲𝑮, 𝑯𝑼𝑺𝑩𝑨𝑵𝑫 𝑶𝑭 𝑵𝑶𝑶𝑹</p>
+        <button class="show-more-btn" onclick="toggleMore(this)">عرض المزيد</button>
+      </div>
+
+      <div class="social-card">
+        <a href="https://www.instagram.com/nacht72812/" target="_blank"><i class="fab fa-instagram"></i> انستقرام</a>
+      </div>
+    </div>
+
+    <!-- بطاقة نور -->
+    <div class="profile-card">
+      <img src="نور.jpg" alt="نور">
+      <h2>نور</h2>
+
+      <!-- بصمة ولد -->
+      <div class="fingerprint" ontouchstart="activateFinger(this)" ontouchend="deactivateFinger(this)" onmousedown="activateFinger(this)" onmouseup="deactivateFinger(this)"></div>
+
+      <div class="about-box">احب اقرا و اسمع الاغاني و تصوير..<p class="profile-more">احب التصوير الجغرافي هوايتي القراءة ومهتمه لمستقبلي</p>
+        <button class="show-more-btn" onclick="toggleMore(this)">عرض المزيد</button>
+      </div>
+
+      <div class="message-box">
+        بعرف عن نفسي اكثر
+        <p class="profile-more">𝑵𝑶𝑼𝑹 𝑰𝑺 19 𝒀𝑬𝑨𝑹𝑺 𝑶𝑳𝑫, 𝑩𝑶𝑹𝑵 𝑰𝑵 2006, 𝑨 𝑼𝑵𝑰𝑽𝑬𝑹𝑺𝑰𝑻𝒀 𝑺𝑻𝑼𝑫𝑬𝑵𝑻, 𝑾𝑬𝑰𝑮𝑯𝑺 45 𝑲𝑮, 𝑰𝑺 155 𝑪𝑴 𝑻𝑨𝑳𝑳, 𝑨𝑵𝑫 𝑰𝑺 𝑴𝑨𝑹𝑹𝑰𝑬𝑫 𝑻𝑶 𝑴𝑼𝑯𝑨𝑴𝑴𝑨𝑫.</p>
+        <button class="show-more-btn" onclick="toggleMore(this)">عرض المزيد</button>
+      </div>
+
+      <div class="social-card">
+        <a href="https://www.instagram.com/rita88w?igsh=bnk3aXRoZjF5NnJu" target="_blank"><i class="fab fa-instagram"></i> انستقرام</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- زر القلب الكبير -->
+  <div class="love-btn-container">
+    <button class="love-button" onclick="generateHearts('𝑴𝑵')">❤️ 𝑴𝑵 ❤️</button>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 𝑴𝑵 - جميع الحقوق محفوظة
+  تحيات المطور مـُـحَـمِّـد | تـَـائـِـب..🖤
+</footer>
+
+<!-- JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({
+  duration: 800,
+  easing: 'ease-in-out',
+  once: false
+});
+
+function toggleMore(btn) {
+  const moreText = btn.previousElementSibling;
+  if (moreText.style.display === "none" || moreText.style.display === "") {
+    moreText.style.display = "block";
+    btn.textContent = "إخفاء التفاصيل";
+  } else {
+    moreText.style.display = "none";
+    btn.textContent = "عرض المزيد";
+  }
+}
+
+function activateFinger(el) {
+  el.classList.add("active");
+}
+
+function deactivateFinger(el) {
+  el.classList.remove("active");
+}
+
+// إنشاء القلوب عند الضغط على زر القلب
+function generateHearts(chars) {
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.top = Math.random() * window.innerHeight + 'px';
+    heart.style.fontSize = `${10 + Math.random()*30}px`;
+    heart.textContent = chars[Math.floor(Math.random() * chars.length)];
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 2500);
+  }
+}
+</script>
+</body>
+</html>
